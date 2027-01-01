@@ -9,43 +9,46 @@
 </head>
 <body>
 <main id="stage">
+  <div id="intro" role="dialog" aria-labelledby="judul">
+    <div>
+      <h2 id="judul">Misi Sektor 1: Brankas Reaktor</h2>
+      <p>Badai magnetik mematikan reaktor stasiun. Brankasnya baru terbuka kalau dua saluran daya stabil.</p>
+      <p><b>x = bukaan Katup 1</b> dan <b>y = bukaan Katup 2</b>. Saluran utama masih utuh, saluran cadangan rusak.</p>
+      <p>Perbaiki saluran cadangan, hitung bukaan kedua katup, lalu terbangkan drone ke pintu sebelum oksigen habis.</p>
+      <p>⚡ Energi berkurang kalau jawabanmu salah. O₂ Oksigen berkurang seiring waktu (3 menit). Kalau salah satunya habis, sektor diulang.</p>
+      <button id="mulai">Mulai misi</button>
+    </div>
+  </div>
   <header>
     <h1>ORBIT <span>RESCUE</span></h1>
     <nav><button class="aktif">Sektor 1</button><button disabled>Sektor 2</button><button disabled>Sektor 3</button></nav>
     <div class="bar energi"><b>⚡</b><label>ENERGI</label><i><em id="energi"></em></i></div>
     <div class="bar oksigen"><b>O₂</b><label>OKSIGEN</label><i><em></em></i></div>
-    <span class="ikon">⚙</span><span class="ikon">👤</span>
+    <span class="ikon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.5 4.35"/></svg></span><span class="ikon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M3 22c0-12 18-12 18 0z"/></svg></span>
   </header>
 
   <section id="ruang">
     <h2>Brankas Reaktor</h2>
     <canvas id="game" width="842" height="546"></canvas>
     <details id="obe" hidden><summary>Langkah Gauss-Jordan [A | I]</summary><pre id="langkah"></pre></details>
-    <p id="petunjuk">Gerakkan drone dengan tombol panah ← ↑ → ↓</p>
+    <p id="petunjuk" role="status"></p>
+    <div id="notif" role="alert" hidden></div>
   </section>
 
   <aside>
     <h2>Penyeimbang Katup Daya</h2>
     <canvas id="grafik" class="kotak" width="356" height="226"></canvas>
     <div class="kotak" id="spl">
-      <div class="baris">
-        <span><input id="a1" type="number" value="1" readonly tabindex="-1" title="Saluran utama terkunci">x</span> + <span><input id="b1" type="number" value="2" readonly tabindex="-1" title="Saluran utama terkunci">y</span> = <span><input id="c1" type="number" value="4" readonly tabindex="-1" title="Saluran utama terkunci"></span>
-      </div>
-      <div class="baris">
-        <span><input id="a2" type="number" value="1">x</span> + <span><input id="b2" type="number" value="2">y</span> = <span><input id="c2" type="number" value="8"></span>
-      </div>
+      <div class="baris"><span class="st"><input id="a1" type="number" step="any" value="2" placeholder="a₁" aria-label="a₁" readonly>x</span>+<span class="st"><input id="b1" type="number" step="any" value="1" placeholder="b₁" aria-label="b₁" readonly>y</span>=<span class="st"><input id="c1" type="number" step="any" value="7" placeholder="c₁" aria-label="c₁" readonly></span></div>
+      <div class="baris"><span class="st"><input id="a2" type="number" step="any" value="2" placeholder="a₂" aria-label="a₂" >x</span>+<span class="st"><input id="b2" type="number" step="any" value="1" placeholder="b₂" aria-label="b₂" >y</span>=<span class="st"><input id="c2" type="number" step="any" value="3" placeholder="c₂" aria-label="c₂" ></span></div>
     </div>
     <div class="kotak" id="matriks">
-      <small>Sandi A·k = (7, 11). Isi kode k = A⁻¹·(7, 11)</small>
-      <div class="isi">
-        <b>Matriks A</b>
-        <div class="m"><input id="m11" type="number" value="2"><input id="m12" type="number" value="1"><input id="m21" type="number" value="1"><input id="m22" type="number" value="3"></div>
-        <b>k</b>
-        <div class="k"><input id="k1" type="number" step="any" aria-label="k1"><input id="k2" type="number" step="any" aria-label="k2"></div>
-      </div>
+      <b>Matriks</b>
+      <div class="m"><output id="m11"></output><output id="m12"></output><output id="m21"></output><output id="m22"></output></div>
+      <div class="k"><span class="st"><input id="k1" type="number" step="any" value="" placeholder="x" aria-label="x" ></span><span class="st"><input id="k2" type="number" step="any" value="" placeholder="y" aria-label="y" ></span></div>
     </div>
     <button id="periksa">Periksa jawaban</button>
-    <p id="pesan" role="status"></p>
+    
   </aside>
 </main>
 <script type="module" src="game.js"></script>

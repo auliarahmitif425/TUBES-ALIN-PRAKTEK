@@ -45,3 +45,50 @@ input[readonly]{color:#7fa6bf;cursor:not-allowed}
 #obe{position:absolute;left:16px;top:54px;max-height:480px;overflow:auto;background:#0a1424ee;border:2px solid #3b6b8a;border-radius:8px;padding:6px 10px;font-size:13px}
 #obe summary{cursor:pointer}
 #obe pre{margin-top:6px;line-height:1.35}
+
+/* ---------- detail mengikuti mockup ---------- */
+header{background:linear-gradient(#1a3350,#142a44)}
+header::before{content:"";position:absolute;left:0;top:91px;width:140px;height:8px;background:linear-gradient(90deg,#5fe3f5 92px,transparent 92px,transparent 98px,#3b7f9c 98px);box-shadow:0 0 8px #5fe3f533}
+header::after{content:"";position:absolute;left:345px;top:84px;width:76px;height:10px;background:repeating-linear-gradient(120deg,#ff9a2e 0 10px,transparent 10px 16px)}
+h1{text-shadow:0 3px 0 #0a1424}
+nav button{border:0;box-shadow:inset 0 0 0 2px #3b647f;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+nav .aktif{box-shadow:inset 0 0 0 2px #5fe3f5,inset 0 0 14px #5fe3f588;border-bottom:4px solid #5fe3f5}
+.bar i{position:relative;width:94px;border-color:#7fa6bf}
+.bar i::after{content:"";position:absolute;right:-6px;top:3px;width:4px;height:8px;background:#7fa6bf}
+.oksigen b{left:2px;top:8px;width:20px;height:30px;display:grid;place-items:center;font-size:11px;color:#0a1424;background:#5fe3f5;border-radius:6px}
+.oksigen b::before{content:"";position:absolute;top:-6px;left:6px;width:8px;height:6px;background:#5fe3f5}
+.ikon{background:#1d3a58;color:#a9c9dd}.ikon svg{width:22px;height:22px}
+section::before,section::after,aside::before,aside::after{content:"";position:absolute;width:36px;height:36px;border:solid #5fe3f5;pointer-events:none}
+section::before,aside::before{left:-3px;top:-3px;border-width:4px 0 0 4px;border-radius:10px 0 0}
+section::after,aside::after{right:-3px;bottom:-3px;border-width:0 4px 4px 0;border-radius:0 0 10px}
+aside::before,aside::after{border-color:#ff9a2e}
+h2{width:max-content;min-width:260px;background:#1f4565;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 100%,0 100%)}
+aside h2{min-width:336px}
+aside{background:linear-gradient(#ff9a2e 0 0) 342px 22px/30px 10px no-repeat,#122a43}
+.baris{color:#eaf6ff}
+.st{position:relative}
+.baris .st{width:86px;height:32px;padding:0 20px 0 6px}
+.baris .st:last-child{width:92px}
+.st button{position:absolute;right:3px;top:2px;width:16px;height:50%;border:0;background:none;color:#7fa6bf;font-size:9px;cursor:pointer;line-height:1}
+.st button+button{top:auto;bottom:2px}
+.st input{appearance:textfield}
+.st input::-webkit-inner-spin-button{appearance:none}
+#matriks{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:18px}
+.m{grid-template-columns:repeat(2,44px);position:relative;border:0;padding:0 10px}
+.m::before,.m::after{content:"";position:absolute;top:-2px;bottom:-2px;width:7px;border:solid #7fa6bf;border-width:2px 0 2px 2px}
+.m::before{left:0}.m::after{right:0;transform:scaleX(-1)}
+.m output{display:grid;place-items:center;height:32px;border:2px solid #4a7c9b;border-radius:6px;background:#122a43}
+.k{width:100px;gap:8px}
+.k .st{display:block;height:32px;padding-right:20px;background:#122a43;border:2px solid #4a7c9b;border-radius:6px}
+.k .st:focus-within{border-color:#5fe3f5;box-shadow:0 0 8px #5fe3f588}
+.k input{height:28px;border:0;background:none}
+#periksa{top:535px;height:48px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);box-shadow:inset 0 0 18px #ffd08a99}
+#petunjuk{width:800px;white-space:normal;text-align:center;border:2px solid #3b6b8a;border-radius:8px}
+#notif{position:absolute;left:50%;top:170px;translate:-50%;white-space:nowrap;padding:10px 22px;font-size:20px;font-weight:700;color:#fff;background:#8a3412f2;border:2px solid #ffa94a;border-radius:8px}
+#notif[hidden]{display:none}
+#intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#050b16d9}
+#intro[hidden]{display:none}
+#intro>div{width:620px;padding:24px 32px;text-align:center;font-size:19px;line-height:1.5;background:#122a43;border:3px solid #5fe3f5;border-radius:12px}
+#intro h2{width:auto;height:auto;clip-path:none;background:none;margin:0 auto 10px;font-size:28px}
+#intro p{margin-bottom:12px}
+#mulai{padding:10px 36px;font:700 22px 'Chakra Petch';color:#fff;background:#d4741f;border:3px solid #ffa94a;border-radius:8px;cursor:pointer}
