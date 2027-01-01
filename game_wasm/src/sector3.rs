@@ -168,3 +168,50 @@ pub fn sector3_verifikasi_perisai(
     let hasil = verifikasi_vektor_eigen(a, lambda, [vx, vy], 1e-2);
     serde_json::to_string(&hasil).unwrap_or_default()
 }
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn uji_transformasi_linear_shear() {
+        let a = [[1.0, 1.0], [0.0, 1.0]];
+        assert_eq!(transformasi_linear(a, [2.0, 3.0]), [5.0, 3.0]);
+        assert_eq!(
+            transformasi_persegi_satuan(a),
+            [[0.0, 0.0], [1.0, 0.0], [2.0, 1.0], [1.0, 1.0]]
+        );
+    }
+
+    #[test]
+    fn uji_eigen_kasus_normal() {
+        let a = [[4.0, 1.0], [2.0, 3.0]];
+        let (l1, l2) = nilai_eigen_2x2(a).expect("harus punya nilai eigen riil");
+        assert!((l1 - 2.0).abs() < EPS);
+        assert!((l2 - 5.0).abs() < EPS);
+
+        let v1 = vektor_eigen_2x2(a, l1).unwrap();
+        let v2 = vektor_eigen_2x2(a, l2).unwrap();
+        assert!(verifikasi_vektor_eigen(a, l1, v1, EPS).valid);
+        assert!(verifikasi_vektor_eigen(a, l2, v2, EPS).valid);
+        assert!(!verifikasi_vektor_eigen(a, l1, [0.0, 0.0], EPS).valid);
+    }
+
+    #[test]
+    fn uji_eigen_akar_kembar() {
+        let a = [[2.0, 1.0], [0.0, 2.0]];
+        let (l1, l2) = nilai_eigen_2x2(a).expect("akar kembar tetap riil");
+        assert!((l1 - 2.0).abs() < EPS);
+        assert!((l2 - 2.0).abs() < EPS);
+
+        let v = vektor_eigen_2x2(a, l1).unwrap();
+        assert!(verifikasi_vektor_eigen(a, l1, v, EPS).valid);
+    }
+
+    #[test]
+    fn uji_eigen_kasus_batas_kompleks() {
+        let rotasi_90 = [[0.0, -1.0], [1.0, 0.0]];
+        assert_eq!(nilai_eigen_2x2(rotasi_90), None);
+    }
+}
