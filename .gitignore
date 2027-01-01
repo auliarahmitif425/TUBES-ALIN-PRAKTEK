@@ -1,0 +1,6 @@
+target/
+game_wasm/target/
+server/target/
+*.db-journal
+.DS_Store
+Thumbs.db
