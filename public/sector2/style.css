@@ -75,3 +75,237 @@ body {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 20px auto;
+  padding: 0 20px 24px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stage-card,
+.control-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-cyan);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(0, 229, 255, 0.14);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+}
+
+.preset-select {
+  background: #081424;
+  color: var(--text-main);
+  border: 1px solid var(--border-cyan);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+}
+
+#asteroidCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #163b54;
+  background: #050c17;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.control-card h2 {
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  color: var(--text-main);
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+
+.formula-box {
+  background: #071322;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  font-family: Consolas, monospace;
+  font-size: 1.05rem;
+  color: var(--cyan);
+  margin-bottom: 14px;
+}
+
+.vector-info {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: rgba(7, 19, 34, 0.7);
+  border: 1px solid #183a54;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 16px;
+  line-height: 1.55;
+  font-family: Consolas, monospace;
+}
+
+.slider-group {
+  margin-bottom: 16px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.slider-label .val-c1 { color: var(--cyan); }
+.slider-label .val-c2 { color: var(--orange); }
+
+input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.slider-c1 { accent-color: var(--cyan); }
+.slider-c2 { accent-color: var(--orange); }
+
+.readout-box {
+  background: #071322;
+  border: 1px solid var(--border-cyan);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.readout-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.bar-track {
+  height: 10px;
+  background: #122940;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--orange), var(--cyan));
+  transition: width 0.15s ease;
+}
+
+.readout-detail {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  font-family: Consolas, monospace;
+}
+
+.status-banner {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: center;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-cyan);
+  background: rgba(18, 41, 64, 0.55);
+}
+
+.status-banner.ok {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(46, 229, 157, 0.12);
+}
+
+.status-banner.fail {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(255, 77, 109, 0.14);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-action {
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+}
+
+.btn-primary:hover {
+  background: rgba(0, 229, 255, 0.28);
+}
+
+.btn-reset {
+  background: rgba(255, 145, 0, 0.12);
+  border: 1px solid var(--orange);
+  color: var(--orange);
+}
+
+.btn-reset:hover {
+  background: rgba(255, 145, 0, 0.25);
+}
