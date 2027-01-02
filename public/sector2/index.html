@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Rescue — Sektor 2: Sabuk Asteroid</title>
+  <link rel="stylesheet" href="../common.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">ORBIT RESCUE</a>
+    <nav class="nav-tabs">
+      <span class="nav-tab disabled">Sektor 1</span>
+      <a class="nav-tab active" href="./index.html">Sektor 2</a>
+      <span class="nav-tab disabled">Sektor 3</span>
+    </nav>
+    <div style="font-size:0.86rem; color:var(--text-muted);">
+      Anggota 2: <strong style="color:var(--text-main);">Salwa (T07 &amp; T08)</strong>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card">
+      <div class="stage-header">
+        <span class="badge">SABUK ASTEROID</span>
+        <select id="presetSelect" class="preset-select">
+          <option value="normal">Level 1: Normal (Basis Bebas Linear)</option>
+          <option value="headwind">Level 2: Angin Berlawanan &amp; Celah Asteroid</option>
+          <option value="nearly_parallel">Level 3: Eksperimen Bab 4.7 (Basis Hampir Sejajar)</option>
+        </select>
+      </div>
+
+      <canvas id="asteroidCanvas" width="760" height="520"></canvas>
+
+      <div class="legend">
+        <span><i class="dot" style="background:#00e5ff;"></i>Kecepatan drone <strong>v</strong> = c₁b₁ + c₂b₂</span>
+        <span><i class="dot" style="background:#ff9100;"></i>Vektor angin <strong>a</strong></span>
+        <span><i class="dot" style="background:#ffffff;"></i>Proyeksi <strong>proj<sub>a</sub>v</strong> (putus-putus)</span>
+        <span><i class="dot" style="background:#2ee59d;"></i>Landasan Target</span>
+      </div>
+    </section>
+
+    <aside class="control-card">
+      <h2>SABUK ASTEROID</h2>
+      <div class="subtitle">KALIBRASI VEKTOR</div>
+
+      <div class="formula-box">c1*b1 + c2*b2 = target</div>
+
+      <div id="vectorInfo" class="vector-info">Memuat modul Rust WASM...</div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>c1</span>
+          <span class="val-c1">c1 = <span id="c1Val">1.00</span></span>
+        </div>
+        <input id="c1Slider" class="slider-c1" type="range" min="-2" max="5" step="0.05" value="1.00" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>c2</span>
+          <span class="val-c2">c2 = <span id="c2Val">1.00</span></span>
+        </div>
+        <input id="c2Slider" class="slider-c2" type="range" min="-2" max="5" step="0.05" value="1.00" />
+      </div>
+
+      <div class="readout-box">
+        <div class="readout-title">
+          HASIL KALI TITIK: <span style="color:var(--cyan);">v</span> · <span style="color:var(--orange);">a</span> =
+          <span id="dotVal" style="color:var(--text-main);">0.00</span>
+        </div>
+        <div class="bar-track">
+          <div id="alignBar" class="bar-fill"></div>
+        </div>
+        <div id="readoutDetail" class="readout-detail"></div>
+      </div>
+
+      <div id="statusBanner" class="status-banner">Geser c1 &amp; c2 lalu klik JALANKAN ORBIT</div>
+
+      <div class="actions">
+        <button id="runBtn" class="btn-action btn-primary">JALANKAN ORBIT</button>
+        <button id="resetBtn" class="btn-action btn-reset">ATUR ULANG</button>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
