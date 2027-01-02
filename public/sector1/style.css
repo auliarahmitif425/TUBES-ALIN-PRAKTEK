@@ -1,0 +1,94 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a1424;color:#dcecf7;font-family:'Chakra Petch',sans-serif;overflow:hidden;height:100vh}
+/* Ukuran dasar sama dengan mockup (1344x756), lalu diskalakan mengikuti layar. */
+#stage{position:absolute;left:50%;top:50%;width:1344px;height:756px;background:#10233a;transform:translate(-50%,-50%) scale(var(--skala,1))}
+header{position:absolute;inset:0 0 auto;height:96px;background:#162c47;border-bottom:3px solid #2b5878}
+h1{position:absolute;left:28px;top:20px;font-size:40px;color:#5fe3f5;letter-spacing:1px}
+h1 span{color:#ff9a2e}
+nav{position:absolute;left:454px;top:22px;display:flex;gap:14px}
+nav button{width:132px;height:42px;font:600 20px 'Chakra Petch';color:#7fa6bf;background:#1d3a58;border:2px solid #3b647f;border-radius:6px}
+nav .aktif{color:#fff;border-color:#5fe3f5;background:#1f5470;box-shadow:0 4px 0 #5fe3f5}
+.bar{position:absolute;top:22px;width:130px;font-size:14px;font-weight:700}
+.bar b{position:absolute;left:0;top:6px;font-size:24px}
+.bar label,.bar i{display:block;margin-left:32px}
+.bar i{height:18px;border:2px solid;border-radius:4px;padding:2px}
+.bar em{display:block;height:100%;width:85%;background:currentColor;transition:width .3s}
+.energi{left:942px;color:#ff9a2e}.oksigen{left:1086px;color:#5fe3f5}
+.oksigen b{font-size:18px;top:12px}
+.ikon{position:absolute;top:27px;left:1238px;width:34px;height:34px;display:grid;place-items:center;border:2px solid #3b647f;border-radius:6px}
+.ikon+.ikon{left:1284px}
+section,aside{position:absolute;top:124px;height:608px;border:3px solid #2f7090;border-radius:10px;background:#122a43}
+section{left:26px;width:862px}
+aside{left:914px;width:404px;border-color:#c9782c}
+h2{font-size:22px;font-weight:600;padding:8px 20px;height:44px;color:#eaf6ff}
+#game{position:absolute;left:7px;top:45px}
+#petunjuk{position:absolute;left:50%;bottom:10px;translate:-50%;white-space:nowrap;background:#0a1424cc;padding:4px 14px;border-radius:20px;font-size:14px}
+.kotak{position:absolute;left:21px;width:356px;background:#1a3653;border:2px solid #3b6b8a;border-radius:8px}
+#grafik{top:62px;height:230px}
+#spl{top:304px;height:102px;padding:12px 12px}
+.baris{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:20px}
+.baris span{display:flex;align-items:center;width:94px;height:32px;background:#122a43;border:2px solid #4a7c9b;border-radius:6px;padding:0 8px}
+input{width:100%;min-width:0;font:600 18px 'Chakra Petch';color:#eaf6ff;background:transparent;border:0;text-align:center}
+input:focus{outline:2px solid #5fe3f5;border-radius:4px}
+#matriks{top:418px;height:108px;padding:8px 14px}
+#matriks small{display:block;font-size:13px;color:#a9c9dd;margin-bottom:6px}
+.isi{display:flex;align-items:center;justify-content:space-between}
+.isi b{font-weight:500}
+.m,.k{display:grid;gap:6px}
+.m{grid-template-columns:repeat(2,44px);border-inline:3px solid #7fa6bf;padding:0 6px}
+.k{width:90px}
+.m input,.k input{height:28px;background:#122a43;border:2px solid #4a7c9b;border-radius:6px}
+#periksa{position:absolute;left:21px;top:536px;width:356px;height:46px;font:700 22px 'Chakra Petch';color:#fff;background:#d4741f;border:3px solid #ffa94a;border-radius:8px;cursor:pointer}
+#periksa:hover{background:#e8842a}
+#pesan{position:absolute;inset:584px 10px auto;text-align:center;font-size:13px;line-height:1.2}
+input[readonly]{color:#7fa6bf;cursor:not-allowed}
+#obe{position:absolute;left:16px;top:54px;max-height:480px;overflow:auto;background:#0a1424ee;border:2px solid #3b6b8a;border-radius:8px;padding:6px 10px;font-size:13px}
+#obe summary{cursor:pointer}
+#obe pre{margin-top:6px;line-height:1.35}
+
+/* ---------- detail mengikuti mockup ---------- */
+header{background:linear-gradient(#1a3350,#142a44)}
+header::before{content:"";position:absolute;left:0;top:91px;width:140px;height:8px;background:linear-gradient(90deg,#5fe3f5 92px,transparent 92px,transparent 98px,#3b7f9c 98px);box-shadow:0 0 8px #5fe3f533}
+header::after{content:"";position:absolute;left:345px;top:84px;width:76px;height:10px;background:repeating-linear-gradient(120deg,#ff9a2e 0 10px,transparent 10px 16px)}
+h1{text-shadow:0 3px 0 #0a1424}
+nav button{border:0;box-shadow:inset 0 0 0 2px #3b647f;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+nav .aktif{box-shadow:inset 0 0 0 2px #5fe3f5,inset 0 0 14px #5fe3f588;border-bottom:4px solid #5fe3f5}
+.bar i{position:relative;width:94px;border-color:#7fa6bf}
+.bar i::after{content:"";position:absolute;right:-6px;top:3px;width:4px;height:8px;background:#7fa6bf}
+.oksigen b{left:2px;top:8px;width:20px;height:30px;display:grid;place-items:center;font-size:11px;color:#0a1424;background:#5fe3f5;border-radius:6px}
+.oksigen b::before{content:"";position:absolute;top:-6px;left:6px;width:8px;height:6px;background:#5fe3f5}
+.ikon{background:#1d3a58;color:#a9c9dd}.ikon svg{width:22px;height:22px}
+section::before,section::after,aside::before,aside::after{content:"";position:absolute;width:36px;height:36px;border:solid #5fe3f5;pointer-events:none}
+section::before,aside::before{left:-3px;top:-3px;border-width:4px 0 0 4px;border-radius:10px 0 0}
+section::after,aside::after{right:-3px;bottom:-3px;border-width:0 4px 4px 0;border-radius:0 0 10px}
+aside::before,aside::after{border-color:#ff9a2e}
+h2{width:max-content;min-width:260px;background:#1f4565;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 100%,0 100%)}
+aside h2{min-width:336px}
+aside{background:linear-gradient(#ff9a2e 0 0) 342px 22px/30px 10px no-repeat,#122a43}
+.baris{color:#eaf6ff}
+.st{position:relative}
+.baris .st{width:86px;height:32px;padding:0 20px 0 6px}
+.baris .st:last-child{width:92px}
+.st button{position:absolute;right:3px;top:2px;width:16px;height:50%;border:0;background:none;color:#7fa6bf;font-size:9px;cursor:pointer;line-height:1}
+.st button+button{top:auto;bottom:2px}
+.st input{appearance:textfield}
+.st input::-webkit-inner-spin-button{appearance:none}
+#matriks{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:18px}
+.m{grid-template-columns:repeat(2,44px);position:relative;border:0;padding:0 10px}
+.m::before,.m::after{content:"";position:absolute;top:-2px;bottom:-2px;width:7px;border:solid #7fa6bf;border-width:2px 0 2px 2px}
+.m::before{left:0}.m::after{right:0;transform:scaleX(-1)}
+.m output{display:grid;place-items:center;height:32px;border:2px solid #4a7c9b;border-radius:6px;background:#122a43}
+.k{width:100px;gap:8px}
+.k .st{display:block;height:32px;padding-right:20px;background:#122a43;border:2px solid #4a7c9b;border-radius:6px}
+.k .st:focus-within{border-color:#5fe3f5;box-shadow:0 0 8px #5fe3f588}
+.k input{height:28px;border:0;background:none}
+#periksa{top:535px;height:48px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);box-shadow:inset 0 0 18px #ffd08a99}
+#petunjuk{width:800px;white-space:normal;text-align:center;border:2px solid #3b6b8a;border-radius:8px}
+#notif{position:absolute;left:50%;top:170px;translate:-50%;white-space:nowrap;padding:10px 22px;font-size:20px;font-weight:700;color:#fff;background:#8a3412f2;border:2px solid #ffa94a;border-radius:8px}
+#notif[hidden]{display:none}
+#intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#050b16d9}
+#intro[hidden]{display:none}
+#intro>div{width:620px;padding:24px 32px;text-align:center;font-size:19px;line-height:1.5;background:#122a43;border:3px solid #5fe3f5;border-radius:12px}
+#intro h2{width:auto;height:auto;clip-path:none;background:none;margin:0 auto 10px;font-size:28px}
+#intro p{margin-bottom:12px}
+#mulai{padding:10px 36px;font:700 22px 'Chakra Petch';color:#fff;background:#d4741f;border:3px solid #ffa94a;border-radius:8px;cursor:pointer}
