@@ -216,3 +216,101 @@ pub fn evaluate_sector2_json(
     );
     serde_json::to_string(&result).unwrap_or_else(|_| "{}".to_string())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn approx_eq(a: f64, b: f64) -> bool {
+        (a - b).abs() < 1e-6
+    }
+
+    #[test]
+    fn test_t07_dot_product_and_projection_normal() {
+        // Kasus normal: v = (5.0, 7.5), a = (3.0, 1.0)
+        // Manual: v . a = 22.5, ||a||^2 = 10, proj_a(v) = (6.75, 2.25)
+        let v = Vec2::new(5.0, 7.5);
+        let a = Vec2::new(3.0, 1.0);
+
+        let dot = dot_product(v, a);
+        let proj = vector_projection(v, a);
+
+        assert!(approx_eq(dot, 22.5));
+        assert!(approx_eq(proj.x, 6.75));
+        assert!(approx_eq(proj.y, 2.25));
+        assert_eq!(orientation_label(dot), "SEARAH (v . a > 0)");
+    }
+
+    #[test]
+    fn test_t07_boundary_zero_wind_and_opposing_wind() {
+        let v = Vec2::new(3.0, 2.0);
+        // Kasus batas 1: angin nol -> proyeksi (0, 0), tidak NaN
+        let proj_zero = vector_projection(v, Vec2::new(0.0, 0.0));
+        assert!(approx_eq(proj_zero.x, 0.0));
+        assert!(approx_eq(proj_zero.y, 0.0));
+
+        // Kasus batas 2: angin berlawanan arah -> dot product negatif
+        let dot_neg = dot_product(v, Vec2::new(-2.0, -1.0));
+        assert!(approx_eq(dot_neg, -8.0));
+        assert_eq!(orientation_label(dot_neg), "BERLAWANAN (v . a < 0)");
+    }
+
+    #[test]
+    fn test_t08_linear_combination_and_solver_normal() {
+        // b1 = (2, 1), b2 = (1, 3), target = (5.0, 7.5) -> c1 = 1.5, c2 = 2.0, det = 5
+        let b1 = Vec2::new(2.0, 1.0);
+        let b2 = Vec2::new(1.0, 3.0);
+        let target = Vec2::new(5.0, 7.5);
+
+        let sol = solve_target_scalars(b1, b2, target);
+        assert_eq!(sol.status, "independent");
+        assert!(approx_eq(sol.determinant, 5.0));
+        assert!(approx_eq(sol.c1.unwrap(), 1.5));
+        assert!(approx_eq(sol.c2.unwrap(), 2.0));
+
+        let v = linear_combination(1.5, b1, 2.0, b2);
+        assert!(approx_eq(v.x, 5.0));
+        assert!(approx_eq(v.y, 7.5));
+    }
+
+    #[test]
+    fn test_t08_boundary_nearly_parallel_and_parallel_basis() {
+        // Kasus batas Bab 4.7: basis hampir sejajar -> det = 0.1
+        let sol_near = solve_target_scalars(
+            Vec2::new(2.0, 1.0),
+            Vec2::new(2.0, 1.05),
+            Vec2::new(6.0, 3.1),
+        );
+        assert_eq!(sol_near.status, "nearly_parallel");
+        assert!(approx_eq(sol_near.determinant, 0.1));
+        assert!(approx_eq(sol_near.c1.unwrap(), 1.0));
+        assert!(approx_eq(sol_near.c2.unwrap(), 2.0));
+
+        // Kasus batas: basis sejajar sempurna -> tidak ada solusi unik
+        let sol_par = solve_target_scalars(
+            Vec2::new(2.0, 1.0),
+            Vec2::new(4.0, 2.0),
+            Vec2::new(5.0, 5.0),
+        );
+        assert_eq!(sol_par.status, "parallel");
+        assert!(sol_par.c1.is_none());
+        assert!(sol_par.c2.is_none());
+    }
+
+    #[test]
+    fn test_evaluate_sector2_mission_states() {
+        let b1 = Vec2::new(2.0, 1.0);
+        let b2 = Vec2::new(1.0, 3.0);
+        let wind = Vec2::new(3.0, 1.0);
+        let target = Vec2::new(5.0, 7.5);
+        let asteroids = vec![Asteroid { x: 1.5, y: 5.5, r: 0.7 }];
+
+        let res_ok = evaluate_sector2(1.5, 2.0, b1, b2, wind, target, &asteroids);
+        assert_eq!(res_ok.mission_status, "TARGET_TERCAPAI");
+        assert!(!res_ok.hit_asteroid);
+
+        let res_hit = evaluate_sector2(0.0, 2.0, b1, b2, wind, target, &asteroids);
+        assert_eq!(res_hit.mission_status, "TABRAK_ASTEROID");
+        assert!(res_hit.hit_asteroid);
+    }
+}
