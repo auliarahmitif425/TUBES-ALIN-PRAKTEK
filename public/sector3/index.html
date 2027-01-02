@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Rescue - Sektor 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="intro" role="dialog" aria-labelledby="judul">
+    <div>
+      <h2 id="judul">Misi Sektor 3: Inti AI &amp; Ruang Cermin</h2>
+      <p>Inti AI stasiun mengalami malfungsi dan menembakkan laser energi melalui medan transformasi matriks <b>A</b>.</p>
+      <p>Atur matriks transformasi <b>2×2</b> untuk mengarahkan pantulan laser ke cermin, lalu arahkan perisai tepat sejajar <b>vektor eigen</b> (<i>Av = λv</i>) agar energi kembali ke Inti AI.</p>
+      <p>⚡ Energi berkurang jika jawabanmu salah. <b>O₂</b> Oksigen berkurang seiring waktu (3 menit).</p>
+      <button id="mulai">Mulai misi</button>
+    </div>
+  </div>
+
+  <header>
+    <h1>ORBIT <span>RESCUE</span></h1>
+    <nav>
+      <button disabled>Sektor 1</button>
+      <button disabled>Sektor 2</button>
+      <button class="aktif">Sektor 3</button>
+    </nav>
+    <div class="bar energi"><b>⚡</b><label>ENERGI</label><i><em id="energi"></em></i></div>
+    <div class="bar oksigen"><b>O₂</b><label>OKSIGEN</label><i><em id="oksigen"></em></i></div>
+    <span class="ikon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3.5 4.35"/></svg></span>
+    <span class="ikon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M3 22c0-12 18-12 18 0z"/></svg></span>
+  </header>
+
+  <section id="ruang">
+    <h2>Inti AI &amp; Ruang Cermin</h2>
+    <canvas id="game" width="842" height="546"></canvas>
+    <p id="petunjuk" role="status">Atur Matriks A dan Sudut Perisai sejajar garis vektor eigen (Av = λv).</p>
+    <div id="notif" role="alert" hidden></div>
+  </section>
+
+  <aside>
+    <h2>Kalibrasi Transformasi &amp; Eigen</h2>
+    <canvas id="grid" class="kotak" width="356" height="226"></canvas>
+
+    <div class="kotak" id="panel-matriks">
+      <div class="isi">
+        <div>
+          <small>Matriks Transformasi A</small>
+          <div class="m">
+            <input id="a00" type="number" step="0.5" value="2" aria-label="a00">
+            <input id="a01" type="number" step="0.5" value="1" aria-label="a01">
+            <input id="a10" type="number" step="0.5" value="1" aria-label="a10">
+            <input id="a11" type="number" step="0.5" value="2" aria-label="a11">
+          </div>
+        </div>
+        <div class="eigen-info">
+          <small>Nilai Eigen (λ)</small>
+          <output id="out-lambda">λ₁ = 1.00, λ₂ = 3.00</output>
+          <small class="sub">Target: Av = λv</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="kotak" id="panel-perisai">
+      <div class="slider-head">
+        <label for="sudut">Sudut Perisai Drone</label>
+        <output id="out-sudut">45°</output>
+      </div>
+      <input id="sudut" type="range" min="-180" max="180" step="1" value="45">
+    </div>
+
+    <button id="periksa">Periksa jawaban</button>
+  </aside>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
